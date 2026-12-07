@@ -39,7 +39,7 @@
 | logs | List of log configurations for diagnostic settings. Each object can specify either category\_group or category. | <pre>list(object({<br>    category_group = optional(string)<br>    category       = optional(string)<br>  }))</pre> | `[]` | no |
 | long\_term\_retention\_policy | Long-term backup retention policy for the SQL Managed Instance database. | <pre>object({<br>    monthly_retention = optional(string)<br>    week_of_year      = optional(number)<br>    weekly_retention  = optional(string)<br>    yearly_retention  = optional(string)<br>  })</pre> | `null` | no |
 | maintenance\_configuration\_name | Maintenance configuration name. | `string` | `null` | no |
-| managed\_hsm\_key\_id | To use customer managed keys from a managed HSM for transparent data encryption of SQL Managed Instance. | `string` | `null` | no |
+| managed\_hsm\_key\_id | Deprecated and ignored: azurerm 5.x removed managed\_hsm\_key\_id from the TDE resource. Will be removed in the next major release. | `string` | `null` | no |
 | managedby | Tag to indicate the tool or team managing the resources. | `string` | `"terraform"` | no |
 | manual\_connection | Indicates whether the connection is manual | `bool` | `false` | no |
 | metric\_enabled | Boolean flag to specify whether Metrics should be enabled for the SQL Managed Instance. Defaults to true. | `bool` | `true` | no |

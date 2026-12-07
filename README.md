@@ -116,6 +116,8 @@ We have [**50+ Azure Terraform modules**](https://github.com/orgs/terraform-az-m
 
 - [**Terraform Module Registry**](https://registry.terraform.io/namespaces/terraform-az-modules): Discover our Terraform modules here.
 
+These modules are maintained by [CloudDrove](https://clouddrove.com) and [CloudWizz](https://cloudwizz.com). See all of [CloudDrove's open-source Terraform modules and DevOps tools](https://clouddrove.com/open-source).
+
 ---
 
 ## Notes
