@@ -577,7 +577,7 @@ variable "enable_transparent_data_encryption" {
 variable "managed_hsm_key_id" {
   type        = string
   default     = null
-  description = "To use customer managed keys from a managed HSM for transparent data encryption of SQL Managed Instance."
+  description = "Deprecated and ignored: azurerm 5.x removed managed_hsm_key_id from the TDE resource. Will be removed in the next major release."
 }
 
 variable "auto_rotation_enabled" {
