@@ -14,7 +14,7 @@ data "azurerm_client_config" "current_client_config" {}
 ##-----------------------------------------------------------------------------
 module "resource_group" {
   source      = "terraform-az-modules/resource-group/azurerm"
-  version     = "1.0.3"
+  version     = "1.0.4"
   name        = "core"
   environment = "dev"
   location    = "centralus"
@@ -26,7 +26,7 @@ module "resource_group" {
 ##-----------------------------------------------------------------------------
 module "resource_group_secondary" {
   source      = "terraform-az-modules/resource-group/azurerm"
-  version     = "1.0.3"
+  version     = "1.0.4"
   name        = "core"
   environment = "dr"
   location    = "eastus"
@@ -38,7 +38,7 @@ module "resource_group_secondary" {
 # ------------------------------------------------------------------------------
 module "vnet" {
   source              = "terraform-az-modules/vnet/azurerm"
-  version             = "1.0.3"
+  version             = "1.0.4"
   name                = "core"
   environment         = "dev"
   label_order         = ["name", "environment", "location"]
@@ -52,7 +52,7 @@ module "vnet" {
 # ------------------------------------------------------------------------------
 module "vnet_secondary" {
   source              = "terraform-az-modules/vnet/azurerm"
-  version             = "1.0.3"
+  version             = "1.0.4"
   name                = "core"
   environment         = "dr"
   label_order         = ["name", "environment", "location"]
@@ -66,7 +66,7 @@ module "vnet_secondary" {
 # ------------------------------------------------------------------------------
 module "subnet" {
   source               = "terraform-az-modules/subnet/azurerm"
-  version              = "1.0.1"
+  version              = "1.0.3"
   environment          = "dev"
   label_order          = ["name", "environment", "location"]
   resource_group_name  = module.resource_group.resource_group_name
@@ -114,7 +114,7 @@ module "subnet" {
 # ------------------------------------------------------------------------------
 module "subnet_secondary" {
   source               = "terraform-az-modules/subnet/azurerm"
-  version              = "1.0.1"
+  version              = "1.0.3"
   environment          = "dr"
   label_order          = ["name", "environment", "location"]
   resource_group_name  = module.resource_group_secondary.resource_group_name
@@ -157,7 +157,7 @@ module "subnet_secondary" {
 # ------------------------------------------------------------------------------
 module "security_group" {
   source              = "terraform-az-modules/nsg/azurerm"
-  version             = "1.0.2"
+  version             = "1.0.7"
   environment         = "dev"
   label_order         = ["name", "environment", "location"]
   resource_group_name = module.resource_group.resource_group_name
@@ -171,7 +171,7 @@ module "security_group" {
 # ------------------------------------------------------------------------------
 module "security_group_secondary" {
   source              = "terraform-az-modules/nsg/azurerm"
-  version             = "1.0.2"
+  version             = "1.0.7"
   environment         = "dr"
   label_order         = ["name", "environment", "location"]
   resource_group_name = module.resource_group_secondary.resource_group_name
@@ -185,7 +185,7 @@ module "security_group_secondary" {
 # ------------------------------------------------------------------------------
 module "log-analytics" {
   source                      = "terraform-az-modules/log-analytics/azurerm"
-  version                     = "1.0.2"
+  version                     = "2.1.0"
   name                        = "core"
   environment                 = "dev"
   label_order                 = ["name", "environment", "location"]
@@ -199,7 +199,7 @@ module "log-analytics" {
 # ------------------------------------------------------------------------------
 module "vault" {
   source                        = "terraform-az-modules/key-vault/azurerm"
-  version                       = "1.0.4"
+  version                       = "3.2.0"
   name                          = "core"
   environment                   = "dev"
   label_order                   = ["name", "environment", "location"]
@@ -230,7 +230,7 @@ module "vault" {
 # ------------------------------------------------------------------------------
 module "private_dns_zone" {
   source              = "terraform-az-modules/private-dns/azurerm"
-  version             = "1.0.4"
+  version             = "1.0.8"
   name                = "core"
   environment         = "dev"
   resource_group_name = module.resource_group.resource_group_name
@@ -252,7 +252,7 @@ module "private_dns_zone" {
 # ------------------------------------------------------------------------------
 module "vnet-peering" {
   source          = "terraform-az-modules/vnet-peering/azurerm"
-  version         = "1.0.0"
+  version         = "2.1.0"
   enabled_peering = true
   providers = {
     azurerm      = azurerm
